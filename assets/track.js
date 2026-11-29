@@ -1,7 +1,8 @@
 /* Reading statistics for the brochure pages (Umami Cloud, no cookies, no local storage).
    Active only when the page was opened with a recipient code (?r=...) from an e-mail and the
    site has an Umami website id. The code is a random string; who it belongs to is known only
-   in the sender's Excel file. Every event is a "path" so the Excel macro can read it back:
+   in the sender's Excel file. Every event is sent as a page view of a "path", so the Excel macro can read
+   it back from the Umami page statistics:
      /x/<code>/<brochure>/open/<pages>     page opened (one per visit)
      /x/<code>/<brochure>/p/<n>            page n was on screen for at least 2 seconds
      /x/<code>/<brochure>/t/<seconds>      active reading time reached 10, 30, 60, 120, 300, 600 s
@@ -33,9 +34,8 @@
     if (sent[path]) return;
     sent[path] = 1;
     var body = JSON.stringify({ type: 'event', payload: {
-      website: W, hostname: location.hostname, url: base + path, name: name,
-      language: navigator.language || '', screen: screen.width + 'x' + screen.height, referrer: '', title: slug,
-      data: { r: code, b: slug, e: path }
+      website: W, hostname: location.hostname, url: base + path,
+      language: navigator.language || '', screen: screen.width + 'x' + screen.height, referrer: '', title: slug
     } });
     try { fetch(HOST + '/api/send', { method: 'POST', body: body, keepalive: true, credentials: 'omit',
                                        headers: { 'Content-Type': 'application/json' } }); } catch (e) {}

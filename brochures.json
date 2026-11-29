@@ -1,7 +1,7 @@
 {
   "base_pdf_url": "https://www.lykomitros-steel.gr/files/Presentation/lykomitros-steel-",
   "site": "https://www.lykomitros-steel.gr/",
-  "umami_website_id": "",
+  "umami_website_id": "0a7080fb-6c78-4530-a92d-d2f782c7380f",
   "umami_host": "https://cloud.umami.is",
   "brochures": [
     {"slug": "company-profile", "pdf": "company-profile-2026.pdf", "title": "Company Profile", "lead": "Who we are, what we build and how we deliver heavy steel structures.", "related": ["Company Overview", "https://www.lykomitros-steel.gr/company-overview/"]},
