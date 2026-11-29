@@ -45,9 +45,25 @@ def head(title, desc, prefix):
 """
 
 
-def foot():
+def track():
+    """Reading statistics (assets/track.js); off while brochures.json has no umami_website_id."""
+    wid = cfg.get("umami_website_id", "").strip()
+    if not wid:
+        return ""
+    host = cfg.get("umami_host", "https://cloud.umami.is").rstrip("/")
+    return f'<script>window.LYK_UMAMI={json.dumps(wid)};window.LYK_UMAMI_HOST={json.dumps(host)};</script>\n<script src="../assets/track.js"></script>\n'
+
+
+NOTICE = ("This page records anonymous reading statistics (pages viewed, reading time, downloads) when opened from "
+          "our e-mail, to understand which information is useful to you. No cookies are used. ")
+
+
+def foot(notice=False):
     links = "".join(f'<a href="{u}">{e(t)}</a>' for t, u in FOOT_LINKS)
-    return f"""<footer><div class="in">
+    note = ""
+    if notice and cfg.get("umami_website_id", "").strip():
+        note = f'\n  <p class="notice">{e(NOTICE)}<a href="{SITE}privacy-policy/">Privacy policy</a></p>'
+    return f"""<footer><div class="in">{note}
   <div>&copy; Lykomitros Steel S.A. &middot; <a href="mailto:info@lykomitros-steel.gr">info@lykomitros-steel.gr</a> &middot; <a href="tel:+302421096739">+30 24210 96739</a></div>
   <nav>{links}</nav>
 </div></footer>
@@ -90,8 +106,8 @@ def page(b):
 {cta()}{others(b["slug"])}
 </main>
 <script src="{PDFJS}"></script>
-<script src="../assets/viewer.js"></script>
-""" + foot()
+{track()}<script src="../assets/viewer.js"></script>
+""" + foot(notice=True)
 
 
 def index():

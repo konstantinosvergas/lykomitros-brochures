@@ -18,7 +18,9 @@
       c.style.aspectRatio = '1.414 / 1';
       box.appendChild(c);
       slots.push(c);
+      if (window.LykTrack) LykTrack.page(c);
     }
+    if (window.LykTrack && LykTrack.opened) LykTrack.opened(pdf.numPages);
     function render(c) {
       if (c.dataset.done) return;
       c.dataset.done = '1';
